@@ -584,7 +584,7 @@ export function FoodBeveragesPage() {
 
           {/* Right Main: Product Grid */}
           <div className="lg:col-span-9 space-y-6">
-            <div className="flex items-center justify-between px-2">
+            <div className="flex items-center justify-between">
               <div className="font-body-sm text-on-surface-variant">
                 Showing{' '}
                 <strong className="text-on-surface font-semibold tabular-nums">
@@ -654,7 +654,7 @@ export function FoodBeveragesPage() {
                 ))}
               </div>
             ) : (
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-x-3 gap-y-6 sm:gap-x-4 sm:gap-y-8">
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-x-3 gap-y-5 sm:gap-x-4 sm:gap-y-6 lg:gap-x-5 lg:gap-y-7">
                 {displayedProducts.map((product) => (
                   <ProductCard key={product.id} product={product} variant="food" />
                 ))}

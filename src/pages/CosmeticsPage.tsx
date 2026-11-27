@@ -721,7 +721,7 @@ export function CosmeticsPage() {
                 </div>
               ) : (
                 <div
-                  className={`grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-x-3 gap-y-6 sm:gap-x-4 sm:gap-y-8 ${
+                  className={`grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-x-3 gap-y-5 sm:gap-x-4 sm:gap-y-6 lg:gap-x-5 lg:gap-y-7 ${
                     viewMode === 'grid4' ? 'lg:grid-cols-5' : 'lg:grid-cols-4'
                   }`}
                 >

@@ -142,7 +142,7 @@ export function ProductDetailPage() {
                   </span>
                 </div>
 
-                <h1 className="font-headline-lg text-primary-container font-extrabold">
+                <h1 className="font-sans text-[24px] sm:text-[28px] leading-[1.22] tracking-[-0.015em] text-primary-container font-extrabold">
                   {product.name}
                 </h1>
 
@@ -309,7 +309,7 @@ export function ProductDetailPage() {
                 View All {product.brand} →
               </Link>
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-x-3 gap-y-6 sm:gap-x-4 sm:gap-y-8">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-x-3 gap-y-5 sm:gap-x-4 sm:gap-y-6 lg:gap-x-5 lg:gap-y-7">
               {sameBrandProducts.map((item) => (
                 <ProductCard
                   key={item.id}
@@ -337,7 +337,7 @@ export function ProductDetailPage() {
                 Explore {product.category} →
               </Link>
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-x-3 gap-y-6 sm:gap-x-4 sm:gap-y-8">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-x-3 gap-y-5 sm:gap-x-4 sm:gap-y-6 lg:gap-x-5 lg:gap-y-7">
               {relatedProducts.map((item) => (
                 <ProductCard
                   key={item.id}

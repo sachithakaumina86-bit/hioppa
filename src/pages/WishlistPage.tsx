@@ -53,16 +53,16 @@ export function WishlistPage() {
               </Link>
             </div>
           ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-x-3 gap-y-6 sm:gap-x-4 sm:gap-y-8">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-x-3 gap-y-5 sm:gap-x-4 sm:gap-y-6 lg:gap-x-5 lg:gap-y-7">
               {wishlistProducts.map((product) => (
                 <article
                   key={product.id}
-                  className="group bg-transparent flex flex-col justify-between"
+                  className="group bg-transparent flex flex-col justify-between gap-2"
                 >
-                  <div>
+                  <div className="flex flex-col gap-2">
                     <Link
                       to={`/product/${product.id}`}
-                      className="h-32 sm:h-36 lg:h-[140px] flex items-center justify-center overflow-hidden mb-2.5 p-1 block"
+                      className="h-32 sm:h-36 lg:h-[144px] flex items-center justify-center overflow-hidden"
                     >
                       <ProductImage
                         src={product.images[0]}
@@ -71,17 +71,19 @@ export function WishlistPage() {
                         className="max-h-full max-w-full w-auto h-auto object-contain mix-blend-multiply group-hover:scale-[1.03] transition-transform duration-300"
                       />
                     </Link>
-                    <span className="font-label-sm text-[9.5px] text-on-surface-variant uppercase font-semibold block truncate">
-                      {product.brand}
-                    </span>
-                    <Link to={`/product/${product.id}`}>
-                      <h3 className="font-body-md text-[12.5px] sm:text-[13px] text-on-surface font-semibold mt-0.5 line-clamp-2 leading-snug group-hover:text-secondary transition-colors">
-                        {product.name}
-                      </h3>
-                    </Link>
+                    <div className="flex flex-col gap-0.5">
+                      <span className="font-label-sm text-[9.5px] text-on-surface-variant uppercase font-semibold block truncate">
+                        {product.brand}
+                      </span>
+                      <Link to={`/product/${product.id}`}>
+                        <h3 className="font-sans text-[12px] sm:text-[12.5px] text-on-surface font-semibold line-clamp-2 leading-[1.35] group-hover:text-secondary transition-colors">
+                          {product.name}
+                        </h3>
+                      </Link>
+                    </div>
                   </div>
 
-                  <div className="pt-1.5 space-y-1.5">
+                  <div className="flex flex-col gap-1.5">
                     <div className="font-headline-sm text-[14px] sm:text-[15px] text-primary font-extrabold tabular-nums">
                       {formatLkr(product.priceLkr)}
                     </div>
@@ -99,7 +101,7 @@ export function WishlistPage() {
                         ({product.reviewCount})
                       </span>
                     </div>
-                    <div className="flex gap-1.5 pt-0.5">
+                    <div className="flex gap-1.5">
                       <button
                         type="button"
                         onClick={() => addToCart(product.id, 1)}

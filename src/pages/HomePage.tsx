@@ -334,23 +334,23 @@ export function HomePage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-x-3 gap-y-6 sm:gap-x-4 sm:gap-y-7">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-x-3 gap-y-5 sm:gap-x-4 sm:gap-y-6 lg:gap-x-5 lg:gap-y-7">
             {weeklyHotDeals.map((product) => {
               const wished = isWishlisted(product.id);
               return (
                 <article
                   key={product.id}
-                  className="group relative flex flex-col justify-between bg-transparent"
+                  className="group relative flex flex-col justify-between gap-2 bg-transparent"
                 >
-                  <div>
-                    <div className="relative w-full h-32 sm:h-36 lg:h-[140px] flex items-center justify-center overflow-hidden mb-2.5">
-                      <span className="absolute top-0.5 left-0.5 z-10 bg-secondary text-on-secondary font-label-sm text-[8.5px] font-bold px-1.5 py-0.5 rounded-[2px]">
+                  <div className="flex flex-col gap-2">
+                    <div className="relative w-full h-32 sm:h-36 lg:h-[144px] flex items-center justify-center overflow-hidden">
+                      <span className="absolute top-0 left-0 z-10 bg-secondary text-on-secondary font-label-sm text-[8.5px] font-bold px-1.5 py-0.5 rounded-[2px]">
                         -{product.discountPercent ?? 15}% OFF
                       </span>
                       <button
                         type="button"
                         onClick={() => toggleWishlist(product.id)}
-                        className="absolute top-0.5 right-0.5 z-10 w-6 h-6 flex items-center justify-center text-on-surface-variant hover:text-secondary transition-colors cursor-pointer"
+                        className="absolute top-0 right-0 z-10 w-6 h-6 flex items-center justify-center text-on-surface-variant hover:text-secondary transition-colors cursor-pointer"
                         title="Save to wishlist"
                         aria-label={`Save ${product.name} to wishlist`}
                       >
@@ -366,7 +366,7 @@ export function HomePage() {
 
                       <Link
                         to={`/product/${product.id}`}
-                        className="w-full h-full flex items-center justify-center p-1"
+                        className="w-full h-full flex items-center justify-center"
                       >
                         <ProductImage
                           src={product.images[0]}
@@ -378,12 +378,12 @@ export function HomePage() {
                       </Link>
                     </div>
 
-                    <div className="space-y-0.5">
+                    <div className="flex flex-col gap-0.5">
                       <span className="font-label-sm text-[9.5px] text-on-surface-variant uppercase font-semibold tracking-wider block truncate">
                         {product.brand} • {product.originCountry}
                       </span>
                       <Link to={`/product/${product.id}`}>
-                        <h3 className="font-body-md text-[12.5px] sm:text-[13px] text-on-surface font-semibold leading-snug line-clamp-2 group-hover:text-secondary transition-colors">
+                        <h3 className="font-sans text-[12px] sm:text-[12.5px] text-on-surface font-semibold leading-[1.35] line-clamp-2 group-hover:text-secondary transition-colors">
                           {product.name}
                         </h3>
                       </Link>
@@ -393,7 +393,7 @@ export function HomePage() {
                     </div>
                   </div>
 
-                  <div className="pt-1.5 space-y-1.5">
+                  <div className="flex flex-col gap-1.5">
                     <div className="flex items-baseline gap-1.5 flex-wrap">
                       {product.discountPercent && (
                         <span className="font-label-md text-[12.5px] font-extrabold text-secondary tabular-nums">
@@ -425,7 +425,7 @@ export function HomePage() {
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-1 pt-0.5">
+                    <div className="grid grid-cols-2 gap-1.5">
                       <button
                         type="button"
                         onClick={() => openQuickView(product.id)}
@@ -705,18 +705,18 @@ export function HomePage() {
             })}
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-x-3 gap-y-6 sm:gap-x-4 sm:gap-y-7">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-x-3 gap-y-5 sm:gap-x-4 sm:gap-y-6 lg:gap-x-5 lg:gap-y-7">
             {beautyShowcase.map((product) => {
               const wished = isWishlisted(product.id);
               return (
                 <article
                   key={product.id}
-                  className="group bg-transparent flex flex-col justify-between"
+                  className="group bg-transparent flex flex-col justify-between gap-2"
                 >
-                  <div>
-                    <div className="relative w-full h-32 sm:h-36 lg:h-[140px] flex items-center justify-center overflow-hidden mb-2.5">
+                  <div className="flex flex-col gap-2">
+                    <div className="relative w-full h-32 sm:h-36 lg:h-[144px] flex items-center justify-center overflow-hidden">
                       <span
-                        className={`absolute top-0.5 left-0.5 z-10 font-label-sm text-[8.5px] uppercase font-bold px-1.5 py-0.5 rounded-[2px] truncate ${
+                        className={`absolute top-0 left-0 z-10 font-label-sm text-[8.5px] uppercase font-bold px-1.5 py-0.5 rounded-[2px] truncate ${
                           product.badgeTone === 'secondary'
                             ? 'bg-secondary text-on-secondary'
                             : product.badgeTone === 'tertiary'
@@ -729,7 +729,7 @@ export function HomePage() {
                       <button
                         type="button"
                         onClick={() => toggleWishlist(product.id)}
-                        className="absolute top-0.5 right-0.5 z-10 w-6 h-6 flex items-center justify-center text-on-surface-variant hover:text-secondary transition-colors shrink-0 cursor-pointer"
+                        className="absolute top-0 right-0 z-10 w-6 h-6 flex items-center justify-center text-on-surface-variant hover:text-secondary transition-colors shrink-0 cursor-pointer"
                         aria-label={`Save ${product.name} to wishlist`}
                       >
                         <span
@@ -744,7 +744,7 @@ export function HomePage() {
 
                       <Link
                         to={`/product/${product.id}`}
-                        className="w-full h-full flex items-center justify-center p-1"
+                        className="w-full h-full flex items-center justify-center"
                       >
                         <ProductImage
                           src={product.images[0]}
@@ -756,7 +756,7 @@ export function HomePage() {
                       </Link>
                     </div>
 
-                    <div className="space-y-0.5">
+                    <div className="flex flex-col gap-0.5">
                       <Link
                         to={`/brand/${product.brandSlug}`}
                         className="font-label-sm text-[9.5px] text-on-surface-variant uppercase font-semibold block truncate hover:text-secondary"
@@ -764,7 +764,7 @@ export function HomePage() {
                         {product.brand} • {product.originCountry}
                       </Link>
                       <Link to={`/product/${product.id}`}>
-                        <h3 className="font-body-md text-[12.5px] sm:text-[13px] text-on-surface font-semibold leading-snug line-clamp-2 group-hover:text-secondary transition-colors">
+                        <h3 className="font-sans text-[12px] sm:text-[12.5px] text-on-surface font-semibold leading-[1.35] line-clamp-2 group-hover:text-secondary transition-colors">
                           {product.name}
                         </h3>
                       </Link>
@@ -774,7 +774,7 @@ export function HomePage() {
                     </div>
                   </div>
 
-                  <div className="pt-1.5 space-y-1.5">
+                  <div className="flex flex-col gap-1.5">
                     <div className="flex items-baseline gap-1.5 flex-wrap">
                       {product.discountPercent && (
                         <span className="font-label-md text-[12.5px] font-extrabold text-secondary tabular-nums">
@@ -870,20 +870,20 @@ export function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-x-3 gap-y-6 sm:gap-x-4 sm:gap-y-7">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-x-3 gap-y-5 sm:gap-x-4 sm:gap-y-6 lg:gap-x-5 lg:gap-y-7">
             {noodleShowcase.map((product) => {
               const wished = isWishlisted(product.id);
               return (
                 <article
                   key={product.id}
-                  className="group bg-transparent flex flex-col justify-between"
+                  className="group bg-transparent flex flex-col justify-between gap-2"
                 >
-                  <div>
-                    <div className="relative w-full h-32 sm:h-36 lg:h-[140px] flex items-center justify-center overflow-hidden mb-2.5">
+                  <div className="flex flex-col gap-2">
+                    <div className="relative w-full h-32 sm:h-36 lg:h-[144px] flex items-center justify-center overflow-hidden">
                       <button
                         type="button"
                         onClick={() => toggleWishlist(product.id)}
-                        className="absolute top-0.5 right-0.5 z-10 w-6 h-6 flex items-center justify-center text-on-surface-variant hover:text-secondary transition-colors cursor-pointer"
+                        className="absolute top-0 right-0 z-10 w-6 h-6 flex items-center justify-center text-on-surface-variant hover:text-secondary transition-colors cursor-pointer"
                         aria-label={`Save ${product.name} to wishlist`}
                       >
                         <span
@@ -898,7 +898,7 @@ export function HomePage() {
 
                       <Link
                         to={`/product/${product.id}`}
-                        className="w-full h-full flex items-center justify-center p-1"
+                        className="w-full h-full flex items-center justify-center"
                       >
                         <ProductImage
                           src={product.images[0]}
@@ -910,17 +910,19 @@ export function HomePage() {
                       </Link>
                     </div>
 
-                    <span className="font-label-sm text-[9.5px] text-on-surface-variant uppercase font-semibold block truncate">
-                      {product.brand}
-                    </span>
-                    <Link to={`/product/${product.id}`}>
-                      <h4 className="font-body-md text-[12.5px] sm:text-[13px] text-on-surface font-semibold leading-snug line-clamp-2 mt-0.5 group-hover:text-secondary transition-colors">
-                        {product.name}
-                      </h4>
-                    </Link>
+                    <div className="flex flex-col gap-0.5">
+                      <span className="font-label-sm text-[9.5px] text-on-surface-variant uppercase font-semibold block truncate">
+                        {product.brand}
+                      </span>
+                      <Link to={`/product/${product.id}`}>
+                        <h4 className="font-sans text-[12px] sm:text-[12.5px] text-on-surface font-semibold leading-[1.35] line-clamp-2 group-hover:text-secondary transition-colors">
+                          {product.name}
+                        </h4>
+                      </Link>
+                    </div>
                   </div>
 
-                  <div className="pt-1.5 space-y-1.5">
+                  <div className="flex flex-col gap-1.5">
                     <div className="flex items-baseline gap-1.5 flex-wrap">
                       {product.discountPercent && (
                         <span className="font-label-md text-[12.5px] font-extrabold text-secondary tabular-nums">

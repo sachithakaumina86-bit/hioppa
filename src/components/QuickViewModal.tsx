@@ -73,7 +73,7 @@ export function QuickViewModal() {
                   </span>
                   <h3
                     id="quickview-title"
-                    className="font-headline-md text-on-surface font-extrabold mt-1"
+                    className="font-sans text-[19px] sm:text-[20px] leading-snug text-on-surface font-extrabold mt-1"
                   >
                     {quickViewProduct.name}
                   </h3>

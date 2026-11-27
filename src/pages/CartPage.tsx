@@ -140,7 +140,7 @@ export function CartPage() {
                       </span>
                       <Link
                         to={`/product/${item.productId}`}
-                        className="font-headline-sm text-primary-container font-bold hover:text-secondary transition-colors block"
+                        className="font-sans text-[15.5px] sm:text-[16px] leading-snug text-primary-container font-bold hover:text-secondary transition-colors block"
                       >
                         {item.product.name}
                       </Link>
