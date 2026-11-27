@@ -714,14 +714,14 @@ export function CosmeticsPage() {
                   </button>
                 </div>
               ) : viewMode === 'list' ? (
-                <div className="space-y-4">
+                <div className="divide-y divide-outline-variant/20 border-t border-outline-variant/20">
                   {displayedProducts.map((product) => (
                     <ProductCard key={product.id} product={product} variant="list" />
                   ))}
                 </div>
               ) : (
                 <div
-                  className={`grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 ${
+                  className={`grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-x-3 gap-y-6 sm:gap-x-4 sm:gap-y-8 ${
                     viewMode === 'grid4' ? 'lg:grid-cols-5' : 'lg:grid-cols-4'
                   }`}
                 >

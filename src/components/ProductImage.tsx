@@ -23,7 +23,7 @@ export function ProductImage({
   if (hasError || !src) {
     return (
       <div
-        className="w-full h-full flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-surface-container-low via-surface to-secondary-fixed/30 rounded-lg"
+        className="w-full h-full flex flex-col items-center justify-center p-4 text-center bg-surface-container-low/40"
         role="img"
         aria-label={alt}
       >

@@ -50,46 +50,46 @@ export function ProductCard({ product, variant = 'cosmetics' }: ProductCardProps
   if (variant === 'list') {
     return (
       <motion.article
-        initial={{ opacity: 0, y: 12 }}
+        initial={{ opacity: 0, y: 10 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.1 }}
         transition={{ duration: 0.25 }}
-        className="bg-surface-container-lowest rounded-xl p-2.5 sm:p-3 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col sm:flex-row gap-3.5 items-center"
+        className="bg-transparent py-4 border-b border-outline-variant/25 flex flex-col sm:flex-row gap-4 items-center group"
       >
         <Link
           to={`/product/${product.id}`}
-          className="relative w-full sm:w-28 h-28 bg-surface-container-low rounded-lg overflow-hidden flex items-center justify-center p-2 shrink-0 group"
+          className="relative w-full sm:w-32 h-32 flex items-center justify-center overflow-hidden shrink-0"
         >
           <ProductImage
             src={product.images[0]}
             alt={product.name}
             brand={product.brand}
             category={product.category}
-            className="max-h-full max-w-full w-auto h-auto object-contain group-hover:scale-105 transition-transform duration-300"
+            className="max-h-full max-w-full w-auto h-auto object-contain mix-blend-multiply group-hover:scale-[1.03] transition-transform duration-300"
           />
         </Link>
 
-        <div className="flex-1 min-w-0 space-y-2 w-full">
+        <div className="flex-1 min-w-0 space-y-1.5 w-full">
           <div className="flex items-center justify-between gap-2">
-            <span className="font-label-sm text-secondary uppercase tracking-wider font-bold">
+            <span className="font-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">
               {product.brand} • {product.originCountry}
             </span>
-            <div className="flex items-center gap-1 text-tertiary-fixed-dim">
+            <div className="flex items-center gap-1 text-on-surface-variant">
               <span
-                className="material-symbols-outlined text-[14px]"
+                className="material-symbols-outlined text-[14px] text-amber-500"
                 style={{ fontVariationSettings: "'FILL' 1" }}
               >
                 star
               </span>
-              <span className="text-on-surface font-bold font-label-sm">
+              <span className="text-on-surface font-bold font-label-sm tabular-nums">
                 {product.rating.toFixed(1)}
               </span>
-              <span className="text-on-surface-variant text-[10px]">({product.reviewCount})</span>
+              <span className="text-outline text-[11px] tabular-nums">({product.reviewCount})</span>
             </div>
           </div>
 
           <Link to={`/product/${product.id}`} className="block">
-            <h3 className="font-headline-sm text-primary font-bold hover:text-secondary transition-colors">
+            <h3 className="font-headline-sm text-on-surface font-bold group-hover:text-secondary transition-colors">
               {product.name}
             </h3>
           </Link>
@@ -98,11 +98,16 @@ export function ProductCard({ product, variant = 'cosmetics' }: ProductCardProps
 
           <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
             <div className="flex items-baseline gap-2">
+              {product.discountPercent && (
+                <span className="font-label-lg text-secondary font-extrabold tabular-nums">
+                  {product.discountPercent}%
+                </span>
+              )}
               <span className="font-headline-md text-primary font-extrabold tabular-nums">
                 {formatLkr(product.priceLkr)}
               </span>
               {product.originalPriceLkr && (
-                <span className="font-body-sm text-on-surface-variant line-through tabular-nums">
+                <span className="font-body-sm text-outline line-through tabular-nums">
                   {formatLkr(product.originalPriceLkr)}
                 </span>
               )}
@@ -112,7 +117,7 @@ export function ProductCard({ product, variant = 'cosmetics' }: ProductCardProps
               <button
                 type="button"
                 onClick={handleWishlist}
-                className="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-secondary transition-colors cursor-pointer"
+                className="w-9 h-9 border border-outline-variant/50 rounded-[2px] flex items-center justify-center text-on-surface-variant hover:text-secondary hover:border-secondary transition-colors cursor-pointer"
                 aria-label={wishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
               >
                 <span
@@ -127,20 +132,20 @@ export function ProductCard({ product, variant = 'cosmetics' }: ProductCardProps
               <button
                 type="button"
                 onClick={handleQuickView}
-                className="px-3.5 py-2.5 rounded-lg bg-surface-container text-on-surface font-label-md font-bold hover:bg-surface-container-high transition-colors cursor-pointer"
+                className="px-3.5 py-2 border border-outline-variant/50 rounded-[2px] text-on-surface font-label-md font-semibold hover:border-primary-container transition-colors cursor-pointer"
               >
                 Quick View
               </button>
               <button
                 type="button"
                 onClick={handleAdd}
-                className={`px-5 py-2.5 rounded-lg font-label-md font-bold flex items-center gap-1.5 transition-colors cursor-pointer ${
+                className={`px-5 py-2 rounded-[2px] font-label-md font-bold flex items-center gap-1.5 transition-colors cursor-pointer ${
                   justAdded
                     ? 'bg-secondary text-on-secondary'
                     : 'bg-primary-container text-on-primary hover:bg-secondary'
                 }`}
               >
-                <span className="material-symbols-outlined text-[18px]">
+                <span className="material-symbols-outlined text-[17px]">
                   {justAdded ? 'check' : 'shopping_bag'}
                 </span>
                 <span>{justAdded ? 'Added!' : 'Add to Cart'}</span>
@@ -159,17 +164,17 @@ export function ProductCard({ product, variant = 'cosmetics' }: ProductCardProps
 
     return (
       <motion.article
-        initial={{ opacity: 0, y: 12 }}
+        initial={{ opacity: 0, y: 10 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.1 }}
         transition={{ duration: 0.25 }}
-        className="group relative flex flex-col justify-between rounded-xl bg-surface-container-lowest p-2 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300"
+        className="group relative flex flex-col justify-between bg-transparent"
       >
-        {/* Visual Canvas */}
-        <div className="relative w-full h-24 sm:h-28 lg:h-[124px] bg-surface-container-low rounded-lg overflow-hidden flex items-center justify-center p-1.5">
+        {/* Flat Natural Product Image Area */}
+        <div className="relative w-full h-32 sm:h-36 lg:h-[140px] flex items-center justify-center overflow-hidden mb-2.5">
           {product.badgeText && (
             <span
-              className={`absolute top-1.5 left-1.5 z-10 px-1.5 py-0.5 rounded-full font-label-sm text-[8px] font-bold uppercase ${badgeClass}`}
+              className={`absolute top-0.5 left-0.5 z-10 px-1.5 py-0.5 rounded-[2px] font-label-sm text-[8.5px] font-bold uppercase ${badgeClass}`}
             >
               {product.badgeText}
             </span>
@@ -177,12 +182,12 @@ export function ProductCard({ product, variant = 'cosmetics' }: ProductCardProps
           <button
             type="button"
             onClick={handleWishlist}
-            className="absolute top-1.5 right-1.5 z-10 w-6 h-6 rounded-full bg-surface-container-lowest/90 text-on-surface-variant hover:text-secondary flex items-center justify-center shadow-sm transition-transform active:scale-90 cursor-pointer"
+            className="absolute top-0.5 right-0.5 z-10 w-6 h-6 flex items-center justify-center text-on-surface-variant hover:text-secondary transition-transform active:scale-90 cursor-pointer"
             title={wishlisted ? 'Remove from Wishlist' : 'Add to Wishlist'}
             aria-label={wishlisted ? 'Remove from Wishlist' : 'Add to Wishlist'}
           >
             <span
-              className={`material-symbols-outlined text-[13px] ${
+              className={`material-symbols-outlined text-[16px] ${
                 wishlisted ? 'text-secondary' : ''
               }`}
               style={{ fontVariationSettings: wishlisted ? "'FILL' 1" : "'FILL' 0" }}
@@ -191,20 +196,20 @@ export function ProductCard({ product, variant = 'cosmetics' }: ProductCardProps
             </span>
           </button>
 
-          <Link to={`/product/${product.id}`} className="w-full h-full flex items-center justify-center">
+          <Link to={`/product/${product.id}`} className="w-full h-full flex items-center justify-center p-1">
             <ProductImage
               src={product.images[0]}
               alt={product.name}
               brand={product.brand}
               category={product.category}
-              className="max-h-full max-w-full w-auto h-auto object-contain group-hover:scale-105 transition-transform duration-300"
+              className="max-h-full max-w-full w-auto h-auto object-contain mix-blend-multiply group-hover:scale-[1.03] transition-transform duration-300"
             />
           </Link>
 
           <button
             type="button"
             onClick={handleQuickView}
-            className="hidden sm:flex absolute bottom-1.5 right-1.5 opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity px-1.5 py-0.5 rounded-full bg-surface-container-lowest/95 text-primary font-label-sm text-[9px] shadow-sm items-center gap-0.5 cursor-pointer"
+            className="hidden sm:flex absolute bottom-0.5 right-0.5 opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity px-1.5 py-0.5 rounded-[2px] bg-surface/90 text-primary font-label-sm text-[9px] items-center gap-0.5 cursor-pointer"
             title="Quick View"
           >
             <span className="material-symbols-outlined text-[11px]">visibility</span>
@@ -213,33 +218,20 @@ export function ProductCard({ product, variant = 'cosmetics' }: ProductCardProps
         </div>
 
         {/* Content Hierarchy */}
-        <div className="pt-1.5 flex flex-col flex-1">
-          <div className="flex items-center justify-between gap-1 text-on-surface-variant font-label-sm text-[9px] uppercase tracking-wider mb-0.5">
-            <span className="truncate min-w-0">
-              {product.brand} • {product.originCountry}
-            </span>
-            <div className="flex items-center text-amber-500 font-semibold gap-0.5 shrink-0">
-              <span
-                className="material-symbols-outlined text-[11px]"
-                style={{ fontVariationSettings: "'FILL' 1" }}
-              >
-                star
-              </span>
-              <span>
-                {product.rating.toFixed(1)}
-              </span>
-            </div>
+        <div className="flex flex-col flex-1">
+          <div className="text-on-surface-variant font-label-sm text-[9.5px] uppercase tracking-wider font-semibold truncate mb-0.5">
+            {product.brand} • {product.originCountry}
           </div>
 
           <Link to={`/product/${product.id}`}>
-            <h3 className="font-headline-sm text-[12px] sm:text-[12.5px] font-bold text-on-surface group-hover:text-secondary transition-colors line-clamp-2 leading-snug">
+            <h3 className="font-body-md text-[12.5px] sm:text-[13px] font-semibold text-on-surface group-hover:text-secondary transition-colors line-clamp-2 leading-snug">
               {product.name}
             </h3>
           </Link>
 
-          <div className="flex items-center gap-1 my-1 flex-wrap">
+          <div className="flex items-center gap-1.5 mt-1 flex-wrap text-on-surface-variant">
             {product.flavorTag && (
-              <span className="px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-[9.5px] font-semibold">
+              <span className="font-body-sm text-[10.5px] text-on-surface-variant">
                 {product.flavorTag}
               </span>
             )}
@@ -262,81 +254,87 @@ export function ProductCard({ product, variant = 'cosmetics' }: ProductCardProps
             )}
           </div>
 
-          <div className="mt-auto pt-1 flex items-baseline justify-between gap-1">
-            <div className="min-w-0">
-              <span className="font-headline-sm text-[13.5px] sm:text-[14px] font-extrabold text-on-surface tabular-nums">
-                {formatLkr(product.priceLkr)}
-              </span>
-              {product.originalPriceLkr && (
-                <span className="font-body-sm text-[10px] text-outline line-through ml-1 tabular-nums">
-                  {formatLkr(product.originalPriceLkr)}
-                </span>
-              )}
-            </div>
+          <div className="mt-auto pt-1.5 flex items-baseline gap-1.5 flex-wrap">
             {product.discountPercent && (
-              <span className="font-label-sm text-[9px] font-bold text-secondary bg-secondary-fixed/50 px-1 py-0.5 rounded shrink-0">
-                -{product.discountPercent}%
+              <span className="font-label-md text-[12.5px] font-extrabold text-secondary tabular-nums">
+                {product.discountPercent}%
+              </span>
+            )}
+            <span className="font-headline-sm text-[14px] sm:text-[15px] font-extrabold text-primary tabular-nums">
+              {formatLkr(product.priceLkr)}
+            </span>
+            {product.originalPriceLkr && (
+              <span className="font-body-sm text-[10.5px] text-outline line-through tabular-nums">
+                {formatLkr(product.originalPriceLkr)}
               </span>
             )}
           </div>
 
-          <div className="pt-1.5 flex gap-2">
-            <button
-              type="button"
-              onClick={handleAdd}
-              className={`flex-1 py-1.5 px-1.5 rounded-lg font-label-md text-[11px] font-bold flex items-center justify-center gap-1 transition-colors shadow-sm cursor-pointer ${
-                justAdded
-                  ? 'bg-secondary text-on-secondary'
-                  : 'bg-primary-container hover:bg-secondary text-on-primary'
-              }`}
+          <div className="flex items-center gap-1 mt-1 text-on-surface-variant">
+            <span
+              className="material-symbols-outlined text-[12px] text-amber-500"
+              style={{ fontVariationSettings: "'FILL' 1" }}
             >
-              <span className="material-symbols-outlined text-[13px]">
-                {justAdded ? 'check' : 'shopping_bag'}
-              </span>
-              <span>{justAdded ? 'Added!' : 'Add to Cart'}</span>
-            </button>
+              star
+            </span>
+            <span className="font-label-sm text-[10.5px] font-bold text-on-surface tabular-nums">
+              {product.rating.toFixed(1)}
+            </span>
+            <span className="font-body-sm text-[10.5px] text-outline tabular-nums">
+              ({product.reviewCount})
+            </span>
           </div>
+
+          <button
+            type="button"
+            onClick={handleAdd}
+            className={`mt-2 w-full py-1.5 px-2 rounded-[2px] font-label-md text-[11px] font-bold flex items-center justify-center gap-1 transition-colors border cursor-pointer ${
+              justAdded
+                ? 'bg-secondary border-secondary text-on-secondary'
+                : 'bg-transparent border-outline-variant/60 text-primary hover:bg-primary-container hover:border-primary-container hover:text-on-primary'
+            }`}
+          >
+            <span className="material-symbols-outlined text-[13px]">
+              {justAdded ? 'check' : 'shopping_bag'}
+            </span>
+            <span>{justAdded ? 'Added!' : 'Add to Cart'}</span>
+          </button>
         </div>
       </motion.article>
     );
   }
 
-  // Default: Cosmetics & Skincare / Standard Stitch Card
+  // Default: Cosmetics & Skincare / Flat Korean E-Commerce Listing
   return (
     <motion.article
-      initial={{ opacity: 0, y: 12 }}
+      initial={{ opacity: 0, y: 10 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.1 }}
       transition={{ duration: 0.25 }}
-      className="bg-surface-container-lowest rounded-xl p-2 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 group flex flex-col justify-between relative"
+      className="group relative flex flex-col justify-between bg-transparent"
     >
       <div>
-        <div className="relative w-full h-24 sm:h-28 lg:h-[124px] bg-surface-container-low rounded-lg overflow-hidden flex items-center justify-center p-1.5 mb-1.5">
-          <Link to={`/product/${product.id}`} className="w-full h-full flex items-center justify-center">
+        <div className="relative w-full h-32 sm:h-36 lg:h-[140px] flex items-center justify-center overflow-hidden mb-2.5">
+          <Link to={`/product/${product.id}`} className="w-full h-full flex items-center justify-center p-1">
             <ProductImage
               src={product.images[0]}
               alt={product.name}
               brand={product.brand}
               category={product.category}
-              className="max-h-full max-w-full w-auto h-auto object-contain group-hover:scale-105 transition-transform duration-300"
+              className="max-h-full max-w-full w-auto h-auto object-contain mix-blend-multiply group-hover:scale-[1.03] transition-transform duration-300"
             />
           </Link>
 
-          <div className="absolute top-1.5 left-1.5 flex flex-col gap-0.5 z-10 pointer-events-none">
+          <div className="absolute top-0.5 left-0.5 flex flex-col gap-0.5 z-10 pointer-events-none">
             {product.badgeText && (
               <span
-                className={`${badgeClass} font-label-sm text-[8px] uppercase px-1.5 py-0.5 rounded font-bold tracking-wider`}
+                className={`${badgeClass} font-label-sm text-[8.5px] uppercase px-1.5 py-0.5 rounded-[2px] font-bold tracking-wider`}
               >
                 {product.badgeText}
               </span>
             )}
-            {product.discountPercent && (
-              <span className="bg-secondary-fixed text-on-secondary-fixed font-label-sm text-[8px] uppercase px-1.5 py-0.5 rounded font-bold">
-                -{product.discountPercent}% OFF
-              </span>
-            )}
-            {product.isNewArrival && !product.discountPercent && (
-              <span className="bg-surface-container-highest text-on-surface font-label-sm text-[8px] uppercase px-1.5 py-0.5 rounded font-bold">
+            {product.isNewArrival && !product.discountPercent && !product.badgeText && (
+              <span className="bg-surface-container-highest text-on-surface font-label-sm text-[8.5px] uppercase px-1.5 py-0.5 rounded-[2px] font-bold">
                 New
               </span>
             )}
@@ -345,11 +343,11 @@ export function ProductCard({ product, variant = 'cosmetics' }: ProductCardProps
           <button
             type="button"
             onClick={handleWishlist}
-            className="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-surface-container-lowest/85 backdrop-blur-md flex items-center justify-center text-on-surface-variant hover:text-secondary shadow-xs transition-transform active:scale-90 cursor-pointer"
+            className="absolute top-0.5 right-0.5 z-10 w-6 h-6 flex items-center justify-center text-on-surface-variant hover:text-secondary transition-transform active:scale-90 cursor-pointer"
             aria-label={wishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
           >
             <span
-              className={`material-symbols-outlined text-[13px] ${
+              className={`material-symbols-outlined text-[16px] ${
                 wishlisted ? 'text-secondary' : ''
               }`}
               style={{ fontVariationSettings: wishlisted ? "'FILL' 1" : "'FILL' 0" }}
@@ -361,7 +359,7 @@ export function ProductCard({ product, variant = 'cosmetics' }: ProductCardProps
           <button
             type="button"
             onClick={handleQuickView}
-            className="hidden sm:flex absolute bottom-1.5 right-1.5 opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity px-1.5 py-0.5 rounded-full bg-surface-container-lowest/95 text-primary font-label-sm text-[9px] shadow-sm items-center gap-0.5 cursor-pointer"
+            className="hidden sm:flex absolute bottom-0.5 right-0.5 opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity px-1.5 py-0.5 rounded-[2px] bg-surface/90 text-primary font-label-sm text-[9px] items-center gap-0.5 cursor-pointer"
             title="Quick View"
           >
             <span className="material-symbols-outlined text-[11px]">visibility</span>
@@ -370,53 +368,61 @@ export function ProductCard({ product, variant = 'cosmetics' }: ProductCardProps
         </div>
 
         <div className="space-y-0.5">
-          <div className="flex items-center justify-between gap-1 text-on-surface-variant font-label-sm text-[9px] uppercase tracking-wider">
-            <span className="truncate min-w-0">
-              {product.brand} • {product.originCountry}
-            </span>
-            <div className="flex items-center gap-0.5 text-tertiary-fixed-dim shrink-0">
-              <span
-                className="material-symbols-outlined text-[11px]"
-                style={{ fontVariationSettings: "'FILL' 1" }}
-              >
-                star
-              </span>
-              <span className="text-on-surface font-bold font-label-sm text-[9px]">
-                {product.rating.toFixed(1)}
-              </span>
-            </div>
+          <div className="text-on-surface-variant font-label-sm text-[9.5px] uppercase tracking-wider font-semibold truncate">
+            {product.brand} • {product.originCountry}
           </div>
 
           <Link to={`/product/${product.id}`}>
-            <h3 className="font-headline-sm text-[12px] sm:text-[12.5px] text-primary font-bold line-clamp-1 group-hover:text-secondary transition-colors">
+            <h3 className="font-body-md text-[12.5px] sm:text-[13px] text-on-surface font-semibold line-clamp-2 leading-snug group-hover:text-secondary transition-colors">
               {product.name}
             </h3>
           </Link>
 
-          <p className="font-body-sm text-[10.5px] text-on-surface-variant line-clamp-1">
+          <p className="font-body-sm text-[11px] text-on-surface-variant line-clamp-1">
             {product.shortSubtitle}
           </p>
         </div>
       </div>
 
       <div className="pt-1.5 mt-1">
-        <div className="flex items-baseline gap-1.5 mb-1.5">
-          <span className="font-headline-sm text-[13.5px] sm:text-[14px] text-primary font-extrabold tabular-nums">
+        <div className="flex items-baseline gap-1.5 flex-wrap">
+          {product.discountPercent && (
+            <span className="font-label-md text-[12.5px] font-extrabold text-secondary tabular-nums">
+              {product.discountPercent}%
+            </span>
+          )}
+          <span className="font-headline-sm text-[14px] sm:text-[15px] text-primary font-extrabold tabular-nums">
             {formatLkr(product.priceLkr)}
           </span>
           {product.originalPriceLkr && (
-            <span className="font-body-sm text-[10px] text-on-surface-variant line-through tabular-nums">
+            <span className="font-body-sm text-[10.5px] text-outline line-through tabular-nums">
               {formatLkr(product.originalPriceLkr)}
             </span>
           )}
         </div>
+
+        <div className="flex items-center gap-1 mt-1 text-on-surface-variant">
+          <span
+            className="material-symbols-outlined text-[12px] text-amber-500"
+            style={{ fontVariationSettings: "'FILL' 1" }}
+          >
+            star
+          </span>
+          <span className="font-label-sm text-[10.5px] font-bold text-on-surface tabular-nums">
+            {product.rating.toFixed(1)}
+          </span>
+          <span className="font-body-sm text-[10.5px] text-outline tabular-nums">
+            ({product.reviewCount})
+          </span>
+        </div>
+
         <button
           type="button"
           onClick={handleAdd}
-          className={`w-full py-1.5 rounded-lg font-label-md text-[11px] font-bold flex items-center justify-center gap-1 transition-colors shadow-xs cursor-pointer ${
+          className={`mt-2 w-full py-1.5 px-2 rounded-[2px] font-label-md text-[11px] font-bold flex items-center justify-center gap-1 transition-colors border cursor-pointer ${
             justAdded
-              ? 'bg-secondary text-on-secondary'
-              : 'bg-primary-container text-on-primary hover:bg-secondary'
+              ? 'bg-secondary border-secondary text-on-secondary'
+              : 'bg-transparent border-outline-variant/60 text-primary hover:bg-primary-container hover:border-primary-container hover:text-on-primary'
           }`}
         >
           <span className="material-symbols-outlined text-[13px]">
