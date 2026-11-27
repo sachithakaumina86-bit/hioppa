@@ -229,7 +229,7 @@ export function CatalogPage({ mode }: CatalogPageProps) {
 
       <section className="w-full py-8 md:py-12 bg-surface">
         <div className="max-w-7xl mx-auto px-gutter">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 xl:gap-6 items-start">
             {/* Sidebar Filters */}
             <aside className="lg:col-span-3 bg-surface-container-lowest p-6 rounded-xl shadow-sm space-y-6">
               <div className="flex items-center justify-between pb-3 border-b border-outline-variant/20">
@@ -402,7 +402,7 @@ export function CatalogPage({ mode }: CatalogPageProps) {
                   </Link>
                 </div>
               ) : (
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-5 gap-2.5 sm:gap-3">
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5">
                   {filteredProducts.map((product) => (
                     <ProductCard
                       key={product.id}

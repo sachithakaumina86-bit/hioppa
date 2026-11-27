@@ -578,7 +578,7 @@ export function FoodBeveragesPage() {
           </button>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 xl:gap-6 items-start">
           {/* Desktop Left-Rail Faceted Filter Sidebar */}
           <aside className="hidden lg:block lg:col-span-3">{renderSidebar()}</aside>
 
@@ -654,7 +654,7 @@ export function FoodBeveragesPage() {
                 ))}
               </div>
             ) : (
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-5 gap-2.5 sm:gap-3">
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5">
                 {displayedProducts.map((product) => (
                   <ProductCard key={product.id} product={product} variant="food" />
                 ))}

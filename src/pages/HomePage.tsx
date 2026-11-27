@@ -334,28 +334,28 @@ export function HomePage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2.5 sm:gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2.5">
             {weeklyHotDeals.map((product) => {
               const wished = isWishlisted(product.id);
               return (
                 <div
                   key={product.id}
-                  className="group relative flex flex-col justify-between bg-surface-container-lowest rounded-xl p-2 sm:p-2.5 shadow-sm hover:shadow-lg transition-all duration-300"
+                  className="group relative flex flex-col justify-between bg-surface-container-lowest rounded-xl p-2 shadow-sm hover:shadow-lg transition-all duration-300"
                 >
                   <div>
-                    <div className="flex items-center justify-between mb-1.5">
-                      <span className="bg-secondary text-on-secondary font-label-sm text-[9px] font-bold px-1.5 py-0.5 rounded-full">
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="bg-secondary text-on-secondary font-label-sm text-[8px] font-bold px-1.5 py-0.5 rounded-full">
                         -{product.discountPercent ?? 15}% OFF
                       </span>
                       <button
                         type="button"
                         onClick={() => toggleWishlist(product.id)}
-                        className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-surface-container hover:bg-secondary-fixed flex items-center justify-center text-on-surface-variant transition-colors cursor-pointer"
+                        className="w-6 h-6 rounded-full bg-surface-container hover:bg-secondary-fixed flex items-center justify-center text-on-surface-variant transition-colors cursor-pointer"
                         title="Save to wishlist"
                         aria-label={`Save ${product.name} to wishlist`}
                       >
                         <span
-                          className={`material-symbols-outlined text-[14px] sm:text-[15px] ${
+                          className={`material-symbols-outlined text-[13px] ${
                             wished ? 'text-secondary' : ''
                           }`}
                           style={{ fontVariationSettings: wished ? "'FILL' 1" : "'FILL' 0" }}
@@ -367,7 +367,7 @@ export function HomePage() {
 
                     <Link
                       to={`/product/${product.id}`}
-                      className="w-full h-28 sm:h-32 md:h-[136px] rounded-lg bg-surface-container-low flex items-center justify-center overflow-hidden mb-2 p-1.5 sm:p-2 block"
+                      className="w-full h-24 sm:h-28 lg:h-[124px] rounded-lg bg-surface-container-low flex items-center justify-center overflow-hidden mb-1.5 p-1.5 block"
                     >
                       <ProductImage
                         src={product.images[0]}
@@ -379,27 +379,27 @@ export function HomePage() {
                     </Link>
 
                     <div className="space-y-0.5">
-                      <span className="font-label-sm text-[9.5px] text-secondary uppercase font-bold tracking-wider block truncate">
+                      <span className="font-label-sm text-[9px] text-secondary uppercase font-bold tracking-wider block truncate">
                         {product.brand} • {product.originCountry}
                       </span>
                       <Link to={`/product/${product.id}`}>
-                        <h3 className="font-headline-sm text-[12.5px] sm:text-[13px] text-on-surface font-bold leading-snug line-clamp-1 group-hover:text-secondary transition-colors">
+                        <h3 className="font-headline-sm text-[12px] sm:text-[12.5px] text-on-surface font-bold leading-snug line-clamp-1 group-hover:text-secondary transition-colors">
                           {product.name}
                         </h3>
                       </Link>
-                      <p className="font-body-sm text-[11px] text-on-surface-variant line-clamp-1">
+                      <p className="font-body-sm text-[10.5px] text-on-surface-variant line-clamp-1">
                         {product.shortSubtitle}
                       </p>
                     </div>
                   </div>
 
-                  <div className="pt-2 space-y-1.5">
+                  <div className="pt-1.5 space-y-1.5">
                     <div className="flex items-baseline gap-1.5">
-                      <span className="font-headline-sm text-[14px] sm:text-[15px] text-primary font-extrabold tabular-nums">
+                      <span className="font-headline-sm text-[13.5px] sm:text-[14px] text-primary font-extrabold tabular-nums">
                         {formatLkr(product.priceLkr)}
                       </span>
                       {product.originalPriceLkr && (
-                        <span className="font-body-sm text-[10.5px] text-outline line-through tabular-nums">
+                        <span className="font-body-sm text-[10px] text-outline line-through tabular-nums">
                           {formatLkr(product.originalPriceLkr)}
                         </span>
                       )}
@@ -408,16 +408,16 @@ export function HomePage() {
                       <button
                         type="button"
                         onClick={() => openQuickView(product.id)}
-                        className="w-full py-1.5 px-1 rounded-lg bg-surface-container text-on-surface font-label-md text-[10.5px] sm:text-[11px] font-bold hover:bg-surface-container-high transition-colors text-center whitespace-nowrap cursor-pointer"
+                        className="w-full py-1.5 px-1 rounded-lg bg-surface-container text-on-surface font-label-md text-[10px] sm:text-[10.5px] font-bold hover:bg-surface-container-high transition-colors text-center whitespace-nowrap cursor-pointer"
                       >
                         Quick View
                       </button>
                       <button
                         type="button"
                         onClick={() => addToCart(product.id, 1)}
-                        className="w-full py-1.5 px-1 rounded-lg bg-primary-container text-on-primary font-label-md text-[10.5px] sm:text-[11px] font-bold hover:bg-secondary transition-colors text-center flex items-center justify-center gap-0.5 whitespace-nowrap cursor-pointer"
+                        className="w-full py-1.5 px-1 rounded-lg bg-primary-container text-on-primary font-label-md text-[10px] sm:text-[10.5px] font-bold hover:bg-secondary transition-colors text-center flex items-center justify-center gap-0.5 whitespace-nowrap cursor-pointer"
                       >
-                        <span className="material-symbols-outlined text-[13px]">
+                        <span className="material-symbols-outlined text-[12px]">
                           add_shopping_cart
                         </span>
                         <span>Add</span>
@@ -684,18 +684,18 @@ export function HomePage() {
             })}
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2.5 sm:gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2.5">
             {beautyShowcase.map((product) => {
               const wished = isWishlisted(product.id);
               return (
                 <div
                   key={product.id}
-                  className="group bg-surface-container-lowest rounded-xl p-2 sm:p-2.5 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
+                  className="group bg-surface-container-lowest rounded-xl p-2 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-1 mb-1.5">
+                    <div className="flex items-center justify-between gap-1 mb-1">
                       <span
-                        className={`font-label-sm text-[8.5px] uppercase font-bold px-1.5 py-0.5 rounded-full truncate ${
+                        className={`font-label-sm text-[8px] uppercase font-bold px-1.5 py-0.5 rounded-full truncate ${
                           product.badgeTone === 'secondary'
                             ? 'bg-secondary text-on-secondary'
                             : product.badgeTone === 'tertiary'
@@ -708,11 +708,11 @@ export function HomePage() {
                       <button
                         type="button"
                         onClick={() => toggleWishlist(product.id)}
-                        className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-surface-container hover:bg-secondary-fixed flex items-center justify-center text-on-surface-variant transition-colors shrink-0 cursor-pointer"
+                        className="w-6 h-6 rounded-full bg-surface-container hover:bg-secondary-fixed flex items-center justify-center text-on-surface-variant transition-colors shrink-0 cursor-pointer"
                         aria-label={`Save ${product.name} to wishlist`}
                       >
                         <span
-                          className={`material-symbols-outlined text-[14px] sm:text-[15px] ${
+                          className={`material-symbols-outlined text-[13px] ${
                             wished ? 'text-secondary' : ''
                           }`}
                           style={{ fontVariationSettings: wished ? "'FILL' 1" : "'FILL' 0" }}
@@ -724,7 +724,7 @@ export function HomePage() {
 
                     <Link
                       to={`/product/${product.id}`}
-                      className="w-full h-28 sm:h-32 md:h-[136px] rounded-lg bg-surface-container-low flex items-center justify-center overflow-hidden mb-2 p-1.5 sm:p-2 block"
+                      className="w-full h-24 sm:h-28 lg:h-[124px] rounded-lg bg-surface-container-low flex items-center justify-center overflow-hidden mb-1.5 p-1.5 block"
                     >
                       <ProductImage
                         src={product.images[0]}
@@ -738,45 +738,45 @@ export function HomePage() {
                     <div className="space-y-0.5">
                       <div className="flex items-center gap-1 text-tertiary-fixed-dim">
                         <span
-                          className="material-symbols-outlined text-[12px]"
+                          className="material-symbols-outlined text-[11px]"
                           style={{ fontVariationSettings: "'FILL' 1" }}
                         >
                           star
                         </span>
-                        <span className="font-label-sm text-[10px] font-bold text-on-surface">
+                        <span className="font-label-sm text-[9.5px] font-bold text-on-surface">
                           {product.rating.toFixed(1)}
                         </span>
-                        <span className="font-body-sm text-[9.5px] text-outline">
+                        <span className="font-body-sm text-[9px] text-outline">
                           ({product.reviewCount})
                         </span>
                       </div>
                       <Link
                         to={`/brand/${product.brandSlug}`}
-                        className="font-label-sm text-[9.5px] text-secondary uppercase font-bold block truncate hover:underline"
+                        className="font-label-sm text-[9px] text-secondary uppercase font-bold block truncate hover:underline"
                       >
                         {product.brand} • {product.originCountry}
                       </Link>
                       <Link to={`/product/${product.id}`}>
-                        <h3 className="font-headline-sm text-[12.5px] sm:text-[13px] text-on-surface font-bold leading-snug line-clamp-1 group-hover:text-secondary transition-colors">
+                        <h3 className="font-headline-sm text-[12px] sm:text-[12.5px] text-on-surface font-bold leading-snug line-clamp-1 group-hover:text-secondary transition-colors">
                           {product.name}
                         </h3>
                       </Link>
-                      <p className="font-body-sm text-[11px] text-on-surface-variant line-clamp-1">
+                      <p className="font-body-sm text-[10.5px] text-on-surface-variant line-clamp-1">
                         {product.shortSubtitle}
                       </p>
                     </div>
                   </div>
 
-                  <div className="pt-2 space-y-1.5">
-                    <div className="font-headline-sm text-[14px] sm:text-[15px] text-primary font-extrabold tabular-nums">
+                  <div className="pt-1.5 space-y-1.5">
+                    <div className="font-headline-sm text-[13.5px] sm:text-[14px] text-primary font-extrabold tabular-nums">
                       {formatLkr(product.priceLkr)}
                     </div>
                     <button
                       type="button"
                       onClick={() => addToCart(product.id, 1)}
-                      className="w-full py-1.5 rounded-full bg-primary-container text-on-primary font-label-md text-[11px] sm:text-[11.5px] font-bold hover:bg-secondary transition-colors flex items-center justify-center gap-1 cursor-pointer"
+                      className="w-full py-1.5 rounded-full bg-primary-container text-on-primary font-label-md text-[11px] font-bold hover:bg-secondary transition-colors flex items-center justify-center gap-1 cursor-pointer"
                     >
-                      <span className="material-symbols-outlined text-[14px]">shopping_bag</span>
+                      <span className="material-symbols-outlined text-[13px]">shopping_bag</span>
                       <span>Add to Cart</span>
                     </button>
                   </div>
@@ -835,16 +835,16 @@ export function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2.5 sm:gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2.5">
             {noodleShowcase.map((product) => (
               <div
                 key={product.id}
-                className="bg-surface-container-lowest rounded-xl p-2 sm:p-2.5 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
+                className="bg-surface-container-lowest rounded-xl p-2 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
                   <Link
                     to={`/product/${product.id}`}
-                    className="w-full h-28 sm:h-32 md:h-[136px] rounded-lg bg-surface-container-low flex items-center justify-center overflow-hidden mb-2 p-1.5 sm:p-2 block"
+                    className="w-full h-24 sm:h-28 lg:h-[124px] rounded-lg bg-surface-container-low flex items-center justify-center overflow-hidden mb-1.5 p-1.5 block"
                   >
                     <ProductImage
                       src={product.images[0]}
@@ -854,11 +854,11 @@ export function HomePage() {
                       className="object-contain max-h-full max-w-full w-auto h-auto hover:scale-105 transition-transform duration-300"
                     />
                   </Link>
-                  <span className="font-label-sm text-[9.5px] text-secondary uppercase font-bold block truncate">
+                  <span className="font-label-sm text-[9px] text-secondary uppercase font-bold block truncate">
                     {product.brand}
                   </span>
                   <Link to={`/product/${product.id}`}>
-                    <h4 className="font-headline-sm text-[12.5px] sm:text-[13px] text-on-surface font-bold leading-snug line-clamp-2 mt-0.5 hover:text-secondary transition-colors">
+                    <h4 className="font-headline-sm text-[12px] sm:text-[12.5px] text-on-surface font-bold leading-snug line-clamp-2 mt-0.5 hover:text-secondary transition-colors">
                       {product.name}
                     </h4>
                   </Link>
@@ -869,21 +869,21 @@ export function HomePage() {
                     >
                       star
                     </span>
-                    <span className="font-label-sm text-[10px] font-bold text-on-surface">
+                    <span className="font-label-sm text-[9.5px] font-bold text-on-surface">
                       {product.rating.toFixed(1)} ({product.reviewCount})
                     </span>
                   </div>
                 </div>
-                <div className="pt-2">
-                  <div className="font-headline-sm text-[14px] sm:text-[15px] text-primary font-extrabold mb-1.5 tabular-nums">
+                <div className="pt-1.5">
+                  <div className="font-headline-sm text-[13.5px] sm:text-[14px] text-primary font-extrabold mb-1.5 tabular-nums">
                     {formatLkr(product.priceLkr)}
                   </div>
                   <button
                     type="button"
                     onClick={() => addToCart(product.id, 1)}
-                    className="w-full py-1.5 rounded-lg bg-surface-container text-on-surface font-label-md text-[11px] sm:text-[11.5px] font-bold hover:bg-secondary hover:text-on-secondary transition-colors flex items-center justify-center gap-1 cursor-pointer"
+                    className="w-full py-1.5 rounded-lg bg-surface-container text-on-surface font-label-md text-[11px] font-bold hover:bg-secondary hover:text-on-secondary transition-colors flex items-center justify-center gap-1 cursor-pointer"
                   >
-                    <span className="material-symbols-outlined text-[14px]">add</span>
+                    <span className="material-symbols-outlined text-[13px]">add</span>
                     <span>Quick Add</span>
                   </button>
                 </div>

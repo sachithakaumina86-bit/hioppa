@@ -608,7 +608,7 @@ export function CosmeticsPage() {
             </select>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 xl:gap-6 items-start">
             {/* Desktop Filter Sidebar */}
             <aside className="hidden lg:block lg:col-span-3 bg-surface-container-lowest p-6 rounded-xl shadow-sm">
               {renderFilterSidebarContent()}
@@ -721,8 +721,8 @@ export function CosmeticsPage() {
                 </div>
               ) : (
                 <div
-                  className={`grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 sm:gap-3 ${
-                    viewMode === 'grid4' ? 'lg:grid-cols-4 xl:grid-cols-5' : 'lg:grid-cols-3 xl:grid-cols-4'
+                  className={`grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 ${
+                    viewMode === 'grid4' ? 'lg:grid-cols-5' : 'lg:grid-cols-4'
                   }`}
                 >
                   {displayedProducts.map((product) => (

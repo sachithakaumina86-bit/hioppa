@@ -53,16 +53,16 @@ export function WishlistPage() {
               </Link>
             </div>
           ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2.5 sm:gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2.5">
               {wishlistProducts.map((product) => (
                 <article
                   key={product.id}
-                  className="bg-surface-container-lowest rounded-xl p-2 sm:p-2.5 shadow-sm flex flex-col justify-between"
+                  className="bg-surface-container-lowest rounded-xl p-2 shadow-sm flex flex-col justify-between"
                 >
                   <div>
                     <Link
                       to={`/product/${product.id}`}
-                      className="h-28 sm:h-32 md:h-[136px] rounded-lg bg-surface-container-low p-1.5 sm:p-2 flex items-center justify-center overflow-hidden mb-2 block"
+                      className="h-24 sm:h-28 lg:h-[124px] rounded-lg bg-surface-container-low p-1.5 flex items-center justify-center overflow-hidden mb-1.5 block"
                     >
                       <ProductImage
                         src={product.images[0]}
@@ -71,27 +71,27 @@ export function WishlistPage() {
                         className="max-h-full max-w-full w-auto h-auto object-contain"
                       />
                     </Link>
-                    <span className="font-label-sm text-[9.5px] text-secondary uppercase font-bold block truncate">
+                    <span className="font-label-sm text-[9px] text-secondary uppercase font-bold block truncate">
                       {product.brand}
                     </span>
                     <Link to={`/product/${product.id}`}>
-                      <h3 className="font-headline-sm text-[12.5px] sm:text-[13px] text-primary font-bold mt-0.5 line-clamp-2 leading-snug hover:text-secondary transition-colors">
+                      <h3 className="font-headline-sm text-[12px] sm:text-[12.5px] text-primary font-bold mt-0.5 line-clamp-2 leading-snug hover:text-secondary transition-colors">
                         {product.name}
                       </h3>
                     </Link>
                   </div>
 
-                  <div className="pt-2 space-y-1.5">
-                    <div className="font-headline-sm text-[14px] sm:text-[15px] text-primary font-extrabold tabular-nums">
+                  <div className="pt-1.5 space-y-1.5">
+                    <div className="font-headline-sm text-[13.5px] sm:text-[14px] text-primary font-extrabold tabular-nums">
                       {formatLkr(product.priceLkr)}
                     </div>
                     <div className="flex gap-1.5">
                       <button
                         type="button"
                         onClick={() => addToCart(product.id, 1)}
-                        className="flex-1 py-1.5 px-2 rounded-lg bg-primary-container text-on-primary font-label-md text-[11px] sm:text-[11.5px] font-bold hover:bg-secondary transition-colors flex items-center justify-center gap-1 cursor-pointer"
+                        className="flex-1 py-1.5 px-1.5 rounded-lg bg-primary-container text-on-primary font-label-md text-[11px] font-bold hover:bg-secondary transition-colors flex items-center justify-center gap-1 cursor-pointer"
                       >
-                        <span className="material-symbols-outlined text-[14px]">shopping_bag</span>
+                        <span className="material-symbols-outlined text-[13px]">shopping_bag</span>
                         <span>Add</span>
                       </button>
                       <button
