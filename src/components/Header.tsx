@@ -119,7 +119,7 @@ export function Header() {
 
       {/* Main Header Bar */}
       <div className="max-w-7xl mx-auto px-gutter py-2.5 sm:py-3">
-        <div className="flex items-center justify-between gap-3 sm:gap-6">
+        <div className="flex items-center justify-between gap-3 sm:gap-5 lg:gap-6">
           {/* Mobile Menu Trigger + Official HI OPPA Logo */}
           <div className="flex items-center gap-2.5 shrink-0">
             <button
@@ -149,7 +149,7 @@ export function Header() {
           </div>
 
           {/* Desktop Global Search Bar */}
-          <div ref={searchContainerRef} className="flex-1 max-w-2xl hidden md:block relative">
+          <div ref={searchContainerRef} className="flex-1 max-w-2xl hidden md:block relative lg:mx-2">
             <form
               onSubmit={handleSearchSubmit}
               className="relative flex items-center bg-surface-container-low rounded-full p-1 shadow-[0_2px_8px_-2px_rgba(7,27,56,0.06)]"
@@ -391,8 +391,8 @@ export function Header() {
             </AnimatePresence>
           </div>
 
-          {/* Right Action Icons: Wishlist, Cart, Account */}
-          <div className="flex items-center gap-3.5 sm:gap-6 shrink-0">
+          {/* Right Action Icons: Wishlist, Cart, Login (far right) */}
+          <div className="flex items-center gap-3 sm:gap-5 shrink-0">
             <Link
               to="/search"
               className="md:hidden w-9 h-9 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-secondary transition-colors"
@@ -406,7 +406,7 @@ export function Header() {
               className="relative flex flex-col items-center text-on-surface-variant hover:text-secondary transition-colors"
             >
               <div className="relative">
-                <span className="material-symbols-outlined text-[24px]">favorite</span>
+                <span className="material-symbols-outlined text-[23px]">favorite</span>
                 {wishlistIds.length > 0 && (
                   <span className="absolute -top-1 -right-2 bg-secondary text-on-secondary rounded-full w-4 h-4 flex items-center justify-center font-label-sm text-[9px] font-bold tabular-nums">
                     {wishlistIds.length}
@@ -423,7 +423,7 @@ export function Header() {
               aria-label="Open shopping cart"
             >
               <div className="relative text-on-surface-variant group-hover:text-primary transition-colors">
-                <span className="material-symbols-outlined text-[26px]">shopping_bag</span>
+                <span className="material-symbols-outlined text-[25px]">shopping_bag</span>
                 <span className="absolute -top-1 -right-2 bg-secondary text-on-secondary rounded-full w-4 h-4 flex items-center justify-center font-label-sm text-[9px] font-bold tabular-nums">
                   {cartSummary.totalQuantity}
                 </span>
@@ -436,32 +436,33 @@ export function Header() {
               </div>
             </button>
 
+            <div className="hidden sm:block h-5 w-px bg-outline-variant/40 shrink-0" />
+
             <Link
               to="/account"
-              className="flex items-center gap-2.5 text-on-surface-variant hover:text-on-surface transition-colors"
+              className="relative w-9 h-9 rounded-full bg-primary text-on-primary hover:bg-secondary transition-colors flex items-center justify-center shrink-0"
+              aria-label={customer ? `Account (${customer.fullName})` : 'Sign In'}
+              title={customer ? customer.fullName : 'Sign In'}
             >
-              <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
-                <span className="material-symbols-outlined text-on-primary text-[18px]">
-                  person
-                </span>
-              </div>
-              <div className="hidden xl:flex flex-col text-left">
-                <span className="font-label-sm text-[10px] text-on-surface-variant leading-none">
-                  {customer ? `Hi, ${customer.fullName.split(' ')[0]}` : 'Hello, Sign In'}
-                </span>
-                <span className="font-label-md text-on-surface font-bold leading-tight">
-                  My Account
-                </span>
-              </div>
+              <span className="material-symbols-outlined text-[19px]">person</span>
+              {customer && (
+                <span
+                  className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-surface"
+                  aria-hidden="true"
+                />
+              )}
             </Link>
           </div>
         </div>
       </div>
 
       {/* Desktop Navigation Row */}
-      <nav className="hidden lg:block bg-surface-container-lowest/90" aria-label="Main navigation">
-        <div className="max-w-7xl mx-auto px-gutter flex items-center justify-between gap-6 py-2.5 overflow-x-auto no-scrollbar">
-          <div className="flex items-center gap-5 xl:gap-6 text-on-surface-variant font-label-md shrink-0">
+      <nav
+        className="hidden lg:block bg-surface-container-lowest/90 border-t border-outline-variant/15"
+        aria-label="Main navigation"
+      >
+        <div className="max-w-7xl mx-auto px-gutter flex items-center justify-between gap-4 py-2.5 overflow-x-auto no-scrollbar">
+          <div className="flex items-center gap-3 xl:gap-4 text-on-surface-variant font-sans text-[11.5px] xl:text-[12px] font-semibold tracking-[0.01em] shrink-0">
             {NAV_LINKS.map((item) => (
               <NavLink
                 key={item.to}
@@ -480,16 +481,16 @@ export function Header() {
             ))}
           </div>
 
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex items-center gap-1.5 shrink-0">
             <Link
               to="/special-offers"
-              className="bg-secondary-fixed text-on-secondary-fixed px-2.5 py-0.5 rounded-full font-label-sm text-[11px] font-bold uppercase tracking-wider hover:bg-secondary hover:text-on-secondary transition-colors"
+              className="bg-secondary-fixed text-on-secondary-fixed px-2.5 py-0.5 rounded-full font-sans text-[10px] font-bold uppercase tracking-wider whitespace-nowrap hover:bg-secondary hover:text-on-secondary transition-colors"
             >
               Trend Radar
             </Link>
             <Link
               to="/category/korean-products"
-              className="bg-tertiary-fixed text-on-tertiary-fixed px-2.5 py-0.5 rounded-full font-label-sm text-[11px] font-bold uppercase tracking-wider hover:opacity-90 transition-opacity"
+              className="bg-tertiary-fixed text-on-tertiary-fixed px-2.5 py-0.5 rounded-full font-sans text-[10px] font-bold uppercase tracking-wider whitespace-nowrap hover:opacity-90 transition-opacity"
             >
               K-Wave
             </Link>
@@ -595,7 +596,7 @@ export function Header() {
                   className="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-surface-container-lowest text-on-surface font-label-md font-bold"
                 >
                   <span className="material-symbols-outlined text-[18px]">person</span>
-                  <span>{customer ? customer.fullName : 'Sign In / My Account'}</span>
+                  <span>{customer ? customer.fullName : 'Sign In'}</span>
                 </Link>
                 <a
                   href={COMPANY_INFO.contacts.whatsappLink}
