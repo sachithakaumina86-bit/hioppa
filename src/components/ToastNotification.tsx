@@ -13,7 +13,7 @@ export function ToastNotification() {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 16, scale: 0.96 }}
           transition={{ duration: 0.22 }}
-          className="fixed bottom-6 right-6 z-50 bg-primary-container text-on-primary px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 max-w-sm"
+          className="fixed bottom-6 right-6 z-50 pointer-events-none bg-primary-container text-on-primary px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 max-w-sm"
           role="status"
           aria-live="polite"
         >

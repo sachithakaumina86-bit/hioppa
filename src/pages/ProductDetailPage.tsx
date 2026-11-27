@@ -43,8 +43,8 @@ export function ProductDetailPage() {
   const activeVariant = product.variants?.find((v) => v.id === selectedVariantId);
   const activePrice = activeVariant?.priceLkr ?? product.priceLkr;
   const wished = isWishlisted(product.id);
-  const relatedProducts = productService.getRelated(product, 4);
-  const sameBrandProducts = productService.getMoreFromBrand(product, 4);
+  const relatedProducts = productService.getRelated(product, 5);
+  const sameBrandProducts = productService.getMoreFromBrand(product, 5);
 
   const handleAddToCart = () => {
     addToCart(product.id, quantity, activeVariant?.id, activeVariant?.label);
@@ -309,7 +309,7 @@ export function ProductDetailPage() {
                 View All {product.brand} →
               </Link>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4">
               {sameBrandProducts.map((item) => (
                 <ProductCard
                   key={item.id}
@@ -324,8 +324,8 @@ export function ProductDetailPage() {
 
       {/* Related Products */}
       {relatedProducts.length > 0 && (
-        <section className="py-12 bg-surface">
-          <div className="max-w-7xl mx-auto px-gutter space-y-6">
+        <section className="py-10 bg-surface">
+          <div className="max-w-7xl mx-auto px-gutter space-y-5">
             <div className="flex items-center justify-between">
               <h2 className="font-headline-lg text-primary-container font-extrabold">
                 Related Products
@@ -337,7 +337,7 @@ export function ProductDetailPage() {
                 Explore {product.category} →
               </Link>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4">
               {relatedProducts.map((item) => (
                 <ProductCard
                   key={item.id}

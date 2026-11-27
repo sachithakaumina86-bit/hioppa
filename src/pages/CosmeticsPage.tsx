@@ -49,7 +49,7 @@ export function CosmeticsPage() {
   const [popularOnly, setPopularOnly] = useState(false);
   const [minRatingOnly, setMinRatingOnly] = useState(false);
   const [sortBy, setSortBy] = useState<SortOption>('featured');
-  const [viewMode, setViewMode] = useState<'grid3' | 'grid4' | 'list'>('grid3');
+  const [viewMode, setViewMode] = useState<'grid3' | 'grid4' | 'list'>('grid4');
   const [visibleLimit, setVisibleLimit] = useState(12);
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
 
@@ -721,8 +721,8 @@ export function CosmeticsPage() {
                 </div>
               ) : (
                 <div
-                  className={`grid grid-cols-1 sm:grid-cols-2 gap-6 ${
-                    viewMode === 'grid4' ? 'xl:grid-cols-4 lg:grid-cols-3' : 'lg:grid-cols-3'
+                  className={`grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 ${
+                    viewMode === 'grid4' ? 'lg:grid-cols-4' : 'lg:grid-cols-3'
                   }`}
                 >
                   {displayedProducts.map((product) => (

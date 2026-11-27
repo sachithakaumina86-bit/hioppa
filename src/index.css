@@ -77,13 +77,14 @@
   body {
     margin: 0;
     padding: 0;
-    overflow-x: hidden;
+    height: auto;
+    min-height: 100%;
   }
 
   body {
     background-color: var(--color-surface);
     color: var(--color-on-surface);
-    overscroll-behavior-y: none;
+    overflow: visible;
   }
 }
 
