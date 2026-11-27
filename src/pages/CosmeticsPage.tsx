@@ -50,7 +50,7 @@ export function CosmeticsPage() {
   const [minRatingOnly, setMinRatingOnly] = useState(false);
   const [sortBy, setSortBy] = useState<SortOption>('featured');
   const [viewMode, setViewMode] = useState<'grid3' | 'grid4' | 'list'>('grid4');
-  const [visibleLimit, setVisibleLimit] = useState(12);
+  const [visibleLimit, setVisibleLimit] = useState(15);
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
 
   const filteredProducts = useMemo(() => {
@@ -721,8 +721,8 @@ export function CosmeticsPage() {
                 </div>
               ) : (
                 <div
-                  className={`grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 ${
-                    viewMode === 'grid4' ? 'lg:grid-cols-4' : 'lg:grid-cols-3'
+                  className={`grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 sm:gap-3 ${
+                    viewMode === 'grid4' ? 'lg:grid-cols-4 xl:grid-cols-5' : 'lg:grid-cols-3 xl:grid-cols-4'
                   }`}
                 >
                   {displayedProducts.map((product) => (
@@ -741,7 +741,7 @@ export function CosmeticsPage() {
                   {visibleLimit < filteredProducts.length && (
                     <button
                       type="button"
-                      onClick={() => setVisibleLimit((v) => v + 12)}
+                      onClick={() => setVisibleLimit((v) => v + 15)}
                       className="px-5 py-2 rounded-lg bg-surface-container text-on-surface hover:bg-secondary hover:text-on-secondary transition-colors font-label-md font-bold cursor-pointer"
                     >
                       Load More Products

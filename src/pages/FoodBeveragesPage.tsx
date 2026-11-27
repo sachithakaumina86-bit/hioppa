@@ -50,7 +50,7 @@ export function FoodBeveragesPage() {
   const [popularOnly, setPopularOnly] = useState(false);
   const [sortBy, setSortBy] = useState<SortOption>('popularity');
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
-  const [visibleLimit, setVisibleLimit] = useState(12);
+  const [visibleLimit, setVisibleLimit] = useState(15);
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
 
   const filteredProducts = useMemo(() => {
@@ -654,7 +654,7 @@ export function FoodBeveragesPage() {
                 ))}
               </div>
             ) : (
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-5 gap-2.5 sm:gap-3">
                 {displayedProducts.map((product) => (
                   <ProductCard key={product.id} product={product} variant="food" />
                 ))}
@@ -670,7 +670,7 @@ export function FoodBeveragesPage() {
                 {visibleLimit < filteredProducts.length && (
                   <button
                     type="button"
-                    onClick={() => setVisibleLimit((v) => v + 12)}
+                    onClick={() => setVisibleLimit((v) => v + 15)}
                     className="w-full sm:w-auto px-6 py-2.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-md font-bold hover:bg-secondary hover:text-on-secondary transition-colors cursor-pointer"
                   >
                     Load More Products ({filteredProducts.length - visibleLimit} Remaining)
