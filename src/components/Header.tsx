@@ -78,7 +78,8 @@ export function Header() {
       : categories.find((c) => c.slug === selectedCategory)?.name || 'All Categories';
 
   return (
-    <header className="fixed top-0 left-0 w-full z-40 bg-surface/95 backdrop-blur-xl shadow-[0_1px_8px_rgba(7,27,56,0.06)]">
+    <>
+    <header className="sticky top-0 left-0 w-full z-40 bg-surface/95 backdrop-blur-xl shadow-[0_1px_8px_rgba(7,27,56,0.06)]">
       {/* Top Announcement Bar */}
       <div className="bg-primary-container text-on-primary font-body-sm">
         <div className="max-w-7xl mx-auto px-gutter flex items-center justify-between py-1.5 gap-3">
@@ -495,6 +496,7 @@ export function Header() {
           </div>
         </div>
       </nav>
+    </header>
 
       {/* Mobile Navigation Drawer */}
       <AnimatePresence>
@@ -609,6 +611,6 @@ export function Header() {
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </>
   );
 }

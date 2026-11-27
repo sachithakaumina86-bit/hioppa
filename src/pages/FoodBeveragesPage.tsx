@@ -502,7 +502,7 @@ export function FoodBeveragesPage() {
       </section>
 
       {/* Sticky Horizontal Brand & Cuisine Quick Filters */}
-      <section className="w-full bg-surface-container-lowest sticky top-[96px] lg:top-[136px] z-30 shadow-[0_2px_8px_-2px_rgba(7,27,56,0.06)]">
+      <section className="w-full bg-surface-container-lowest sticky top-[88px] sm:top-[100px] lg:top-[136px] z-30 shadow-[0_2px_8px_-2px_rgba(7,27,56,0.06)]">
         <div className="max-w-7xl mx-auto px-gutter py-3">
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">

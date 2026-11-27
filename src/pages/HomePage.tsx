@@ -94,31 +94,31 @@ export function HomePage() {
   return (
     <div className="flex flex-col w-full">
       {/* 1. MAGAZINE HERO SECTION */}
-      <section className="relative w-full overflow-hidden bg-gradient-to-b from-surface-container-low via-surface to-surface-container-lowest py-8 md:py-16">
+      <section className="relative w-full overflow-hidden bg-gradient-to-b from-surface-container-low via-surface to-surface-container-lowest pt-3 pb-8 md:pt-5 md:pb-12">
         <div className="absolute -top-24 -left-20 w-96 h-96 rounded-full bg-secondary-fixed/30 blur-3xl pointer-events-none" />
         <div className="absolute top-1/3 -right-24 w-[28rem] h-[28rem] rounded-full bg-primary-fixed/25 blur-3xl pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-gutter relative z-10">
-          {/* Trust Top Pill */}
-          <div className="inline-flex items-center gap-2 bg-surface-container-lowest px-4 py-1.5 rounded-full shadow-sm mb-6">
-            <span className="w-2 h-2 rounded-full bg-secondary" />
-            <span className="font-label-sm uppercase tracking-wider text-secondary">
-              DIRECT KOREA &amp; GLOBAL IMPORTS
-            </span>
-            <span className="text-outline-variant">•</span>
-            <span className="font-body-sm text-on-surface-variant font-medium">
-              Islandwide Courier Across Sri Lanka
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             {/* Left Editorial Copy */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35 }}
-              className="lg:col-span-7 space-y-6"
+              className="lg:col-span-7 space-y-5"
             >
+              {/* Trust Top Pill */}
+              <div className="inline-flex items-center gap-2 bg-surface-container-lowest px-4 py-1.5 rounded-full shadow-sm">
+                <span className="w-2 h-2 rounded-full bg-secondary" />
+                <span className="font-label-sm uppercase tracking-wider text-secondary">
+                  DIRECT KOREA &amp; GLOBAL IMPORTS
+                </span>
+                <span className="text-outline-variant">•</span>
+                <span className="font-body-sm text-on-surface-variant font-medium">
+                  Islandwide Courier Across Sri Lanka
+                </span>
+              </div>
+
               <div className="space-y-3">
                 <span className="font-label-md uppercase tracking-widest text-secondary font-bold block">
                   {COMPANY_INFO.legalCompanyName} PRESENTS

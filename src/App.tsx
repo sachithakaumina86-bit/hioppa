@@ -37,7 +37,7 @@ export default function App() {
         <ScrollToTop />
         <div className="min-h-screen flex flex-col bg-surface text-on-surface antialiased">
           <Header />
-          <main className="flex-1 pt-[104px] sm:pt-[114px] lg:pt-[144px]">
+          <main className="flex-1">
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/shop" element={<CatalogPage mode="shop" />} />
